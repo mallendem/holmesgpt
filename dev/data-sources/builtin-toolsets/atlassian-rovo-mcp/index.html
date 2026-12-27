@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -2218,6 +2225,17 @@
     <span class="md-ellipsis">
       
         Testing the Connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-holmes-searches-jira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Holmes searches Jira
       
     </span>
   </a>
@@ -5340,6 +5358,8 @@
       
         
       
+        
+      
     
     
     
@@ -5395,6 +5415,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -5825,6 +5873,17 @@
     <span class="md-ellipsis">
       
         Testing the Connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-holmes-searches-jira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Holmes searches Jira
       
     </span>
   </a>
@@ -6367,6 +6426,8 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>holmes<span class="w"> </span>ask<span class="w"> </span><span class="s2">&quot;List the Jira projects I have access to&quot;</span>
 </span></code></pre></div>
 <p>If Holmes reports that it has no tool for this, or you see <code>Tool getVisibleJiraProjects not found</code>, your token is missing the scope — or is a classic token. Recheck the <a href="#prerequisites">prerequisites</a>.</p>
+<h2 id="when-holmes-searches-jira">When Holmes searches Jira<a class="headerlink" href="#when-holmes-searches-jira" title="Permanent link">&para;</a></h2>
+<p>Holmes's own prompts add no step that searches Jira for past tickets, and the MCP toolset adds no instructions of its own. Without <code>llm_instructions</code>, the Jira tools are available during an investigation and Holmes searches Jira only when your question, your other instructions or runbooks, or the tools' own descriptions lead it to. The <code>llm_instructions</code> in the <a href="#configuration">configuration</a> above are what tell Holmes to search for tickets with the same symptoms before it concludes. Holmes adds them to its investigation prompt while the toolset is enabled and the <code>toolset_instructions</code> prompt component is on (it is on by default). Edit them to change when Holmes looks at Jira.</p>
 <h2 id="common-use-cases">Common Use Cases<a class="headerlink" href="#common-use-cases" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>holmes<span class="w"> </span>ask<span class="w"> </span><span class="s2">&quot;Search Jira for open issues mentioning the checkout-api pod crashing&quot;</span>
 </span></code></pre></div>
@@ -6577,6 +6638,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../../javascripts/tabsync.js"></script>
       
         <script src="../../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});

@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -5355,6 +5362,8 @@
       
         
       
+        
+      
     
     
     
@@ -5410,6 +5419,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -6145,7 +6182,7 @@ This tells HolmesGPT the actual context window size (1M tokens) so it can proper
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="using-irsa-iam-roles-for-service-accounts-holmes-helm-chart" name="__tabbed_2" type="radio" /><input id="using-irsa-iam-roles-for-service-accounts-robusta-helm-chart" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="using-irsa-iam-roles-for-service-accounts-holmes-helm-chart">Holmes Helm Chart</label><label for="using-irsa-iam-roles-for-service-accounts-robusta-helm-chart">Robusta Helm Chart</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Holmes runs as the service account <code>holmes-holmes-service-account</code> (the chart's default; if you set <code>customServiceAccountName</code>, it runs as that name, and with <code>createServiceAccount: false</code>, as the namespace's <code>default</code> service account). Use it as <code>&lt;service-account&gt;</code> on this page.</p>
+<p>Holmes runs as the service account <code>holmes-holmes-service-account</code> (the chart's default, which starts with the release name, here <code>holmes</code>; if you set <code>customServiceAccountName</code>, it runs as that name). Use it as <code>&lt;service-account&gt;</code> on this page. With <code>createServiceAccount: false</code> the chart creates and annotates no account, so <code>serviceAccount.annotations</code> does nothing: Holmes runs as <code>customServiceAccountName</code>, or as the namespace's <code>default</code> service account when none is set. Annotating <code>default</code> lets every pod that runs as <code>default</code> use the identity the annotation names; set <code>customServiceAccountName</code> to an existing service account that already carries the annotation instead.</p>
 <p>When using the <strong>standalone Holmes Helm Chart</strong>, merge this into your <code>values.yaml</code>, appending list entries (such as <code>additionalEnvVars</code>) to the lists already there:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">serviceAccount</span><span class="p">:</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
@@ -6171,7 +6208,7 @@ This tells HolmesGPT the actual context window size (1M tokens) so it can proper
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>Holmes runs as the service account <code>robusta-holmes-service-account</code> (the chart's default; if you set <code>customServiceAccountName</code>, it runs as that name, and with <code>createServiceAccount: false</code>, as the namespace's <code>default</code> service account). Use it as <code>&lt;service-account&gt;</code> on this page.</p>
+<p>Holmes runs as the service account <code>robusta-holmes-service-account</code> (the chart's default, which starts with the release name, here <code>robusta</code>; if you set <code>customServiceAccountName</code>, it runs as that name). Use it as <code>&lt;service-account&gt;</code> on this page. With <code>createServiceAccount: false</code> the chart creates and annotates no account, so <code>serviceAccount.annotations</code> does nothing: Holmes runs as <code>customServiceAccountName</code>, or as the namespace's <code>default</code> service account when none is set. Annotating <code>default</code> lets every pod that runs as <code>default</code> use the identity the annotation names; set <code>customServiceAccountName</code> to an existing service account that already carries the annotation instead.</p>
 <p>When using the <strong>Robusta Helm Chart</strong> (which includes HolmesGPT), merge the keys under <code>holmes:</code> into the <code>holmes:</code> key of your <code>generated_values.yaml</code> (add one if it has none), appending list entries (such as <code>additionalEnvVars</code>) to the lists already there:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">holmes</span><span class="p">:</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">serviceAccount</span><span class="p">:</span>
@@ -6422,6 +6459,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../javascripts/tabsync.js"></script>
       
         <script src="../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});

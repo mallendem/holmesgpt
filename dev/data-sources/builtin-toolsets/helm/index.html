@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -5263,6 +5270,8 @@
       
         
       
+        
+      
     
     
     
@@ -5318,6 +5327,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -5815,6 +5852,10 @@
 <p>The Holmes CLI enables this toolset by default when <code>helm</code> is installed. The Holmes server, which the Helm charts deploy, loads it only when the config enables it, as in <a href="#configuration">Configuration</a> below.</p>
 </div>
 <p>By enabling this toolset, HolmesGPT will be able to provide read access to a cluster's Helm charts and releases.</p>
+<div class="admonition note">
+<p class="admonition-title">This cluster only</p>
+<p>This toolset reads only the cluster the Holmes agent runs in (or, when Holmes is given a kubeconfig, the kubeconfig's current context). To use it in an investigation of another cluster, see <a href="../../cross-cluster-tools/">Cross-Cluster Tools</a>.</p>
+</div>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <p>In Kubernetes, the <code>secrets</code> rule is needed because Helm stores each release's record as a Secret. Unless <code>namespaceScopedRBAC</code> is <code>true</code>, the chart puts these rules in a ClusterRole, which lets Holmes read every Secret in the cluster. To limit Holmes to the namespace it runs in, use <a href="#release-namespace-only">Release namespace only</a> below.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="configuration-holmes-cli" name="__tabbed_1" type="radio" /><input id="configuration-holmes-helm-chart" name="__tabbed_1" type="radio" /><input id="configuration-robusta-helm-chart" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="configuration-holmes-cli">Holmes CLI</label><label for="configuration-holmes-helm-chart">Holmes Helm Chart</label><label for="configuration-robusta-helm-chart">Robusta Helm Chart</label></div>
@@ -5885,7 +5926,7 @@
 </div>
 </div>
 <h3 id="release-namespace-only">Release namespace only<a class="headerlink" href="#release-namespace-only" title="Permanent link">&para;</a></h3>
-<p>With <code>namespaceScopedRBAC: true</code>, the chart renders all of Holmes's RBAC rules, not only these, as a Role and RoleBinding in the release namespace. Holmes can then read Secrets, Helm releases and every other resource only in that namespace, and cluster-scoped resources such as nodes not at all.</p>
+<p>With <code>namespaceScopedRBAC: true</code>, the chart renders all of Holmes's RBAC rules, not only these, as a Role and RoleBinding in the release namespace. Holmes can then read Secrets, Helm releases and every other resource only in that namespace, and cluster-scoped resources such as nodes not at all. <code>helm_list</code> then needs the <code>namespace</code> parameter; without it, the call returns a forbidden error.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="release-namespace-only-holmes-helm-chart" name="__tabbed_2" type="radio" /><input id="release-namespace-only-robusta-helm-chart" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="release-namespace-only-holmes-helm-chart">Holmes Helm Chart</label><label for="release-namespace-only-robusta-helm-chart">Robusta Helm Chart</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -5953,7 +5994,7 @@
 <tbody>
 <tr>
 <td>helm_list</td>
-<td>Use to get all the current helm releases</td>
+<td>List the Helm releases in every namespace, or in one namespace when given</td>
 </tr>
 <tr>
 <td>helm_values</td>
@@ -6134,6 +6175,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../../javascripts/tabsync.js"></script>
       
         <script src="../../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});

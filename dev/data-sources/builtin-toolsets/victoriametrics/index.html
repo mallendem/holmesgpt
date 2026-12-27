@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -5279,6 +5286,8 @@
       
         
       
+        
+      
     
     
     
@@ -5334,6 +5343,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -5901,6 +5938,7 @@
 </div>
 </div>
 <p>The <code>subtype</code> field is optional — omitting it still works, but the frontend catalog will display the integration under the generic "Prometheus" card rather than the dedicated "VictoriaMetrics" one.</p>
+<p>With the Robusta platform, Holmes in other clusters can query this cluster's in-cluster VictoriaMetrics instances. To choose which instances, see <a href="../../cross-cluster-tools/#prometheus-and-other-multi-instance-toolsets">Cross-Cluster Tools</a>.</p>
 <p>For the complete list of supported configuration fields (authentication headers, timeouts, label filters, SSL verification, etc.), see the <a href="../prometheus/#configuration">Prometheus toolset configuration reference</a>.</p>
 <h2 id="compatibility-notes">Compatibility Notes<a class="headerlink" href="#compatibility-notes" title="Permanent link">&para;</a></h2>
 <p>VictoriaMetrics implements the Prometheus query API, but a few less-common endpoints that Holmes uses have partial or no support:</p>
@@ -6086,6 +6124,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../../javascripts/tabsync.js"></script>
       
         <script src="../../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});

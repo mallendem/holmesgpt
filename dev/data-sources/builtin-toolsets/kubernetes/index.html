@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -5402,6 +5409,8 @@
       
         
       
+        
+      
     
     
     
@@ -5457,6 +5466,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -6097,6 +6134,10 @@
 <li><strong><a href="../kubernetes-remediation-mcp/">Kubernetes Remediation (MCP)</a></strong> — <em>add on top of either of the above when you want Holmes to perform write actions</em> (restart, scale, drain, patch, etc.). Complements the read-only toolsets rather than replacing them.</li>
 </ul>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Covers only the cluster Holmes runs in</p>
+<p>The built-in Kubernetes toolsets read the cluster the Holmes agent runs in (or, when Holmes is given a kubeconfig, the kubeconfig's current context). To investigate another cluster, run a Holmes agent in it and let the agents work together through <a href="../../cross-cluster-tools/">Cross-Cluster Tools</a> (requires the Robusta platform), or use the <a href="../kubernetes-mcp/#multiple-clusters-mounted-kubeconfig">Kubernetes MCP server</a> with a kubeconfig that lists the clusters. Amazon ECS is not part of this toolset: query it through the <a href="../aws/">AWS MCP server</a>.</p>
+</div>
 <h2 id="toolsets">Toolsets<a class="headerlink" href="#toolsets" title="Permanent link">&para;</a></h2>
 <h3 id="core">Core<a class="headerlink" href="#core" title="Permanent link">&para;</a></h3>
 <div class="admonition info">
@@ -6307,43 +6348,15 @@
 </thead>
 <tbody>
 <tr>
-<td>kubectl_logs</td>
-<td>Fetch logs from a specific pod</td>
-</tr>
-<tr>
-<td>kubectl_logs_all_containers</td>
-<td>Fetch logs from all containers in a pod</td>
-</tr>
-<tr>
-<td>kubectl_previous_logs</td>
-<td>Fetch previous logs from a crashed pod</td>
-</tr>
-<tr>
-<td>kubectl_previous_logs_all_containers</td>
-<td>Fetch previous logs from all containers in a crashed pod</td>
-</tr>
-<tr>
-<td>kubectl_container_previous_logs</td>
-<td>Fetch previous logs from a specific container in a crashed pod</td>
-</tr>
-<tr>
-<td>kubectl_container_logs</td>
-<td>Fetch logs from a specific container in a pod</td>
-</tr>
-<tr>
-<td>kubectl_logs_grep</td>
-<td>Search for specific patterns in pod logs</td>
-</tr>
-<tr>
-<td>kubectl_logs_all_containers_grep</td>
-<td>Search for patterns in logs from all containers</td>
+<td>fetch_pod_logs</td>
+<td>Fetch logs from a Kubernetes pod, including its previous containers, with filters for time range and text</td>
 </tr>
 </tbody>
 </table>
 <h3 id="live-metrics">Live Metrics<a class="headerlink" href="#live-metrics" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
-<p class="admonition-title">Not Enabled by Default</p>
-<p>This toolset is only available when <code>kubectl top</code> is supported (requires <a href="https://github.com/kubernetes-sigs/metrics-server">Metrics Server</a>).</p>
+<p class="admonition-title">Not Enabled by Default with Helm</p>
+<p>With Helm, this toolset must be explicitly enabled. The CLI enables it by default. It is only available when <code>kubectl top</code> is supported (requires <a href="https://github.com/kubernetes-sigs/metrics-server">Metrics Server</a>).</p>
 </div>
 <p>This toolset retrieves real-time CPU and memory usage for pods and nodes.</p>
 <p><strong>Configuration:</strong></p>
@@ -6403,8 +6416,8 @@
 </table>
 <h3 id="kube-prometheus-stack">Kube Prometheus Stack<a class="headerlink" href="#kube-prometheus-stack" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
-<p class="admonition-title">Not Enabled by Default</p>
-<p>This toolset must be explicitly enabled.</p>
+<p class="admonition-title">Not Enabled by Default with Helm</p>
+<p>With Helm, this toolset must be explicitly enabled. The CLI enables it by default.</p>
 </div>
 <p>This toolset uses <code>kubectl</code> to proxy into a Prometheus service running in-cluster and fetch target definitions. This is different from the <a href="../prometheus/">Prometheus toolset</a>, which connects directly to a Prometheus server for metrics querying.</p>
 <p><strong>Configuration:</strong></p>
@@ -6744,6 +6757,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../../javascripts/tabsync.js"></script>
       
         <script src="../../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});

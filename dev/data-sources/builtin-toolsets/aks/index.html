@@ -102,11 +102,18 @@
         
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
-              
-  You're viewing docs for a <strong>previous version</strong>.
-  <a href="../../../..">
-    <strong>Switch to the latest stable release.</strong>
-  </a>
+              <span data-banner="previous">
+    You're viewing docs for a <strong>previous version</strong>.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
+  <span data-banner="dev" hidden>
+    You're viewing the <strong>unreleased development docs</strong>, which can describe features not yet in a release.
+    <a href="../../../..">
+      <strong>Switch to the latest stable release.</strong>
+    </a>
+  </span>
 
             </div>
             <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
@@ -2280,17 +2287,6 @@
     <span class="md-ellipsis">
       
         Advanced Configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#capabilities" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Capabilities
       
     </span>
   </a>
@@ -5268,6 +5264,8 @@
       
         
       
+        
+      
     
     
     
@@ -5323,6 +5321,34 @@
     
   
     Python SDK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/context-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Management
   
 
     
@@ -5709,17 +5735,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#capabilities" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Capabilities
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -5825,6 +5840,10 @@
 <p>Most users should start with the built-in <a href="../kubernetes/">Kubernetes</a> integration and the <a href="../azure-mcp/">Azure MCP</a> integration. Together, these provide broad access to Kubernetes resources and all Azure APIs including AKS. This standalone toolset is only needed if you require specific AKS CLI commands that aren't available through the MCP server.</p>
 </div>
 <p>By enabling this toolset, HolmesGPT will be able to interact with Azure Kubernetes Service clusters, providing Azure-specific troubleshooting capabilities and cluster management.</p>
+<div class="admonition note">
+<p class="admonition-title">Which cluster these tools read</p>
+<p>The <code>kubectl</code> commands this toolset runs use the current context of the kubeconfig on the machine running the Holmes CLI, while the <code>az aks</code> commands that act on a cluster name it in their arguments. The toolset can also run <code>az aks get-credentials</code>, which makes the cluster it names the current context.</p>
+</div>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Azure CLI installed and configured</li>
@@ -5867,41 +5886,6 @@
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">location</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;eastus&quot;</span><span class="w">  </span><span class="c1"># Azure region</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span><span class="w">  </span><span class="c1"># Request timeout in seconds</span>
 </span></code></pre></div>
-<h2 id="capabilities">Capabilities<a class="headerlink" href="#capabilities" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Tool Name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>aks_get_cluster_info</td>
-<td>Get detailed information about the AKS cluster</td>
-</tr>
-<tr>
-<td>aks_get_node_pools</td>
-<td>List and describe AKS node pools</td>
-</tr>
-<tr>
-<td>aks_get_cluster_credentials</td>
-<td>Get cluster credentials for kubectl access</td>
-</tr>
-<tr>
-<td>aks_scale_node_pool</td>
-<td>Scale a specific node pool</td>
-</tr>
-<tr>
-<td>aks_get_cluster_logs</td>
-<td>Fetch AKS cluster logs</td>
-</tr>
-<tr>
-<td>aks_get_addon_status</td>
-<td>Get status of AKS addons</td>
-</tr>
-</tbody>
-</table>
 
 
 
@@ -6051,6 +6035,8 @@ For website terms of use, trademark policy and other project policies please see
         <script src="../../../javascripts/tabsync.js"></script>
       
         <script src="../../../javascripts/deploy-picker.js"></script>
+      
+        <script src="../../../javascripts/version-banner.js"></script>
       
     
   <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
